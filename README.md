@@ -89,4 +89,6 @@ src/components/       ui/ (buttons, inputs, chips…), layout/, cards/, overlays
 src/pages/            public/ (intro, home), auth/, app/ (every app screen), Kit.tsx
 ```
 
-Stack: Vite, React 19, TypeScript, Tailwind CSS 4, React Router 7, Framer Motion, lucide-react, Outfit + Inter via @fontsource.
+Stack: Vite, React 19, TypeScript, Tailwind CSS 4, React Router 7, Framer Motion, Locomotive Scroll 5 (Lenis), lucide-react, Outfit + Inter via @fontsource.
+
+Scrolling: Locomotive Scroll gives smooth scrolling and gentle `data-scroll-speed` parallax on the Home page. The native scrollbar is hidden and replaced by a 3px electric-blue progress bar across the top of every page. Dialogs and the command palette pause page scrolling while they're open. With Reduce motion on, smooth scrolling and parallax switch off and the page scrolls normally.

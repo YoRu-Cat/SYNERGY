@@ -75,6 +75,14 @@
     --fw-normal: 600;
     --fw-medium: 600;
   }
+  /* No native page scrollbar: the electric-blue progress bar at the top replaces it. */
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
   html {
     background: var(--bg);
     color: var(--ink);

@@ -19,6 +19,7 @@ import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppState'
 import { useTheme } from '../../context/ThemeContext'
 import { players } from '../../data/players'
+import { lockScroll, unlockScroll } from '../../lib/smoothScroll'
 import { cn, formatDay, formatRs } from '../../lib/utils'
 import { Avatar } from '../ui/Avatar'
 import { Icon } from '../ui/Icon'
@@ -159,6 +160,12 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     } else {
       restore.current?.focus?.()
     }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    lockScroll()
+    return unlockScroll
   }, [open])
 
   useEffect(() => setActive(0), [q])

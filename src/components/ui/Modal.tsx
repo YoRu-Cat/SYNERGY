@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X, type LucideIcon } from 'lucide-react'
 import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
+import { lockScroll, unlockScroll } from '../../lib/smoothScroll'
 import { cn } from '../../lib/utils'
 import { Icon } from './Icon'
 
@@ -90,6 +91,7 @@ export function Modal({ open, onClose, initialFocus, role = 'dialog', ...panel }
     restoreRef.current = document.activeElement as HTMLElement | null
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    lockScroll()
 
     const raf = requestAnimationFrame(() => {
       const target = initialFocus?.current ?? boxRef.current?.querySelector<HTMLElement>(FOCUSABLE) ?? boxRef.current
@@ -124,6 +126,7 @@ export function Modal({ open, onClose, initialFocus, role = 'dialog', ...panel }
       cancelAnimationFrame(raf)
       document.removeEventListener('keydown', onKey, true)
       document.body.style.overflow = prevOverflow
+      unlockScroll()
       restoreRef.current?.focus?.()
     }
   }, [open, initialFocus])

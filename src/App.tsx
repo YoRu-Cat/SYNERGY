@@ -7,6 +7,7 @@ import { ToastProvider } from './components/ui/Toast'
 import { AppStateProvider } from './context/AppState'
 import { PrefsProvider, usePrefs } from './context/PrefsContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { ScrollProgress, SmoothScroll } from './lib/smoothScroll'
 import { Intro } from './pages/public/Intro'
 import { NotFound, PublicAccessibility } from './pages/PublicPages'
 
@@ -84,6 +85,8 @@ function Root() {
   return (
     <>
       <ScrollRestoration />
+      <SmoothScroll />
+      <ScrollProgress />
       <Suspense fallback={null}>
         <Outlet />
       </Suspense>

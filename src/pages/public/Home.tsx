@@ -14,13 +14,14 @@ import { useApp } from '../../context/AppState'
 import { usePrefs } from '../../context/PrefsContext'
 import { useResolvedTheme, useTheme } from '../../context/ThemeContext'
 import type { ArtName } from '../../data/types'
+import { refreshSmoothScroll, smoothScrollTo } from '../../lib/smoothScroll'
 import { cn } from '../../lib/utils'
 import { HANDS } from './Intro'
 
 const SPORTS = ['FOOTBALL', 'CRICKET', 'BADMINTON', 'PADEL', 'TENNIS', 'GYM', 'RUNNING']
 
 function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  smoothScrollTo(`#${id}`)
 }
 
 /* ---------------- Nav ---------------- */
@@ -119,6 +120,7 @@ function Hero() {
       <ScreenBackground variant="hero" position="absolute" />
       <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-[1.25fr_1fr] items-center gap-10 px-8 max-lg:grid-cols-1 max-md:px-5">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}>
+          <div data-scroll data-scroll-speed="-0.05">
           <p className="glass-thin inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-label font-medium text-ink">
             <span className="size-2 rounded-full bg-success animate-[live-dot_1.6s_ease-out_infinite]" aria-hidden />
             Games happening near you in Lahore, right now
@@ -151,9 +153,10 @@ function Hero() {
               </li>
             ))}
           </ul>
+          </div>
         </motion.div>
 
-        <div className="relative h-[560px] max-lg:h-[460px] max-sm:h-[400px]" aria-label="Preview of Synergy" role="img">
+        <div className="relative h-[560px] max-lg:h-[460px] max-sm:h-[400px]" aria-label="Preview of Synergy" role="img" data-scroll data-scroll-speed="0.12">
           <Prop art="football" className="left-[2%] top-[4%] w-[44%]" mx={mx} my={my} depth={1.2} delay={0} still={reducedMotion} />
           <Prop art="shuttlecock" className="right-[0%] top-[0%] w-[30%]" mx={mx} my={my} depth={-0.8} delay={1} still={reducedMotion} />
           <Prop art="racket" className="right-[4%] bottom-[6%] w-[34%]" mx={mx} my={my} depth={0.9} delay={0.5} still={reducedMotion} />
@@ -528,7 +531,7 @@ function Closing() {
     <section aria-labelledby="cta-h" className="px-8 py-28 max-md:px-5">
       <Reveal className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-accent/8 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_18%,transparent)]">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="hand-layer absolute" style={{ inset: '-12% -6% -4% -6%' }}>
+          <div className="hand-layer absolute" style={{ inset: '-12% -6% -4% -6%' }} data-scroll data-scroll-speed="-0.06">
             <img src={HANDS.dap} alt="" className="hand-img size-full object-cover opacity-90" />
           </div>
           {!reducedMotion &&
@@ -600,6 +603,9 @@ function Footer() {
 export default function Home() {
   useEffect(() => {
     document.title = 'Synergy — find your game, find your people'
+    // Home can mount after the intro, so let Locomotive pick up its [data-scroll] elements.
+    const t = window.setTimeout(refreshSmoothScroll, 150)
+    return () => window.clearTimeout(t)
   }, [])
   return (
     <div className="relative overflow-x-clip">

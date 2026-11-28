@@ -150,6 +150,7 @@
 [data-cb] {
   --focus: var(--accent);
   --accent-btn: var(--accent);
+  --electric: var(--accent);
   --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
   --glow: 0 8px 24px color-mix(in srgb, var(--accent) 32%, transparent);
 }
