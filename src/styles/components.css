@@ -44,6 +44,18 @@
     backdrop-filter: blur(40px) saturate(1.5);
     box-shadow: var(--elev-overlay), var(--glass-inset);
   }
+  /* Each glass surface is its own stacking context, so a dropdown inside one would slide under the
+     next panel. Lift the panel that has focus or an open popover one level above its siblings
+     (still below the fixed top bar and rail). */
+  .glass-card:focus-within,
+  .glass-card:has([aria-expanded='true']) {
+    z-index: 1;
+  }
+  /* A popover inside a glass panel can't blur what's outside that panel (the panel's own
+     backdrop-filter limits it), so give nested overlays a solid surface to stay readable. */
+  :is(.glass-card, .glass-thin) .glass-overlay {
+    background: var(--surface);
+  }
   /* Performance mode, or no backdrop-filter support: solid surfaces. */
   :root[data-perf='on'] :is(.glass-thin, .glass-card, .glass-overlay) {
     -webkit-backdrop-filter: none;
