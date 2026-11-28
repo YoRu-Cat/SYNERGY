@@ -1,6 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
-import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Narrator } from './components/a11y/Narrator'
 import { AppLayout } from './components/layout/AppLayout'
 import { ToastProvider } from './components/ui/Toast'
@@ -36,17 +36,33 @@ const AccessibilitySettings = lazy(() => import('./pages/app/Settings').then((m)
 
 const INTRO_KEY = 'synergy.introSeen'
 
-/** `/`: the loading dap on first visit (or with ?intro=1), then the public Home page. */
+/**
+ * `/`: the loading dap on first visit, then the public Home page.
+ * `/?intro=1` replays it any time (footer link, Settings, Ctrl K) and the flag is cleared afterwards.
+ */
 function Landing() {
+  const [params, setParams] = useSearchParams()
+  const forced = params.get('intro') === '1'
   const [intro, setIntro] = useState(() => {
-    if (new URLSearchParams(window.location.search).get('intro') === '1') return true
+    if (forced) return true
     try {
       return localStorage.getItem(INTRO_KEY) !== '1'
     } catch {
       return false
     }
   })
+  const [run, setRun] = useState(0)
   const [showHome, setShowHome] = useState(!intro)
+
+  // Replay when ?intro=1 is added while we're already on this page.
+  useEffect(() => {
+    if (forced && !intro) {
+      setIntro(true)
+      setRun((r) => r + 1)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [forced])
+
   const reveal = useCallback(() => setShowHome(true), [])
   const done = useCallback(() => {
     try {
@@ -55,7 +71,14 @@ function Landing() {
       /* ignore */
     }
     setIntro(false)
-  }, [])
+    setParams(
+      (p) => {
+        p.delete('intro')
+        return p
+      },
+      { replace: true },
+    )
+  }, [setParams])
   return (
     <>
       {showHome && (
@@ -63,7 +86,7 @@ function Landing() {
           <Home />
         </Suspense>
       )}
-      {intro && <Intro preload={loadHome} onReveal={reveal} onDone={done} />}
+      {intro && <Intro key={run} preload={loadHome} onReveal={reveal} onDone={done} />}
     </>
   )
 }

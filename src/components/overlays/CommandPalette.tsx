@@ -6,6 +6,7 @@ import {
   CircleHelp,
   Clock,
   Moon,
+  Play,
   Search,
   Settings,
   ShoppingBag,
@@ -91,6 +92,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         },
       },
       { id: 'a-help', group: 'Actions', label: 'Help centre', icon: CircleHelp, keywords: 'help support how to', run: go('/app/help') },
+      { id: 'a-intro', group: 'Actions', label: 'Replay intro', icon: Play, keywords: 'intro replay handshake dap loading animation', run: go('/?intro=1') },
     ]
     const people: Item[] = players.map((p) => ({
       id: `p-${p.id}`,

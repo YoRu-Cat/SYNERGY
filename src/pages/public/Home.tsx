@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'framer-motion'
-import { Accessibility, ArrowDown, ArrowRight, Check, Moon, Sun, Volume2 } from 'lucide-react'
+import { Accessibility, ArrowDown, ArrowRight, Check, Moon, Play, Sun, Volume2 } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Art } from '../../components/layout/Art'
@@ -587,6 +587,11 @@ function Footer() {
             <li>
               <Link to="/accessibility" className="text-ink-2 hover:text-ink hover:underline">
                 Accessibility
+              </Link>
+            </li>
+            <li>
+              <Link to="/?intro=1" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink hover:underline">
+                <Icon as={Play} size={14} /> Replay the intro
               </Link>
             </li>
           </ul>

@@ -1,4 +1,4 @@
-import { Accessibility, ChevronRight, LogOut, Monitor, Moon, Sun } from 'lucide-react'
+import { Accessibility, ChevronRight, LogOut, Monitor, Moon, Play, Sun } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AccessibilityPanel } from '../../components/a11y/AccessibilityPanel'
 import { usePage } from '../../components/layout/AppLayout'
@@ -95,6 +95,18 @@ export function AppearanceSettings() {
           </span>
           <Icon as={ChevronRight} size={18} className="text-ink-2" />
         </Link>
+      </section>
+
+      <section className="glass-card flex flex-wrap items-center justify-between gap-4 rounded-panel px-6 py-4" aria-labelledby="replay-h">
+        <div>
+          <p id="replay-h" className="font-medium text-ink">
+            Loading intro
+          </p>
+          <p className="text-label text-ink-2">Watch the handshake intro again, with sound.</p>
+        </div>
+        <Button icon={Play} onClick={() => navigate('/?intro=1')}>
+          Replay intro
+        </Button>
       </section>
 
       <section className="glass-card rounded-panel px-6 py-3" aria-label="Demo tools">
