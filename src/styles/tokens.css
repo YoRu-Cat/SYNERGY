@@ -1,0 +1,164 @@
+/* Synergy design tokens — source: 6 Website kit/tokens.json + build brief §4.
+   Light on :root, dark on [data-theme="dark"]. Any element can carry data-theme
+   (the /kit page renders light and dark side by side). */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --tile: #edf0f5;
+  --sec-fill: #e4e7ec;
+  --ink: #0e1116;
+  --ink-2: #5b6270;
+  --ink-3: #9aa1ad;
+  --accent: #2f5bff;
+  --on-accent: #ffffff;
+  --danger: #e5484d;
+  --warning: #c27c0e;
+  --success: #1f8a55;
+  --scrim: rgba(14, 17, 22, 0.32);
+  --line: rgba(14, 17, 22, 0.1);
+  --line-strong: rgba(14, 17, 22, 0.18);
+
+  --glass-thin: rgba(255, 255, 255, 0.62);
+  --glass-card: rgba(255, 255, 255, 0.74);
+  --glass-overlay: rgba(255, 255, 255, 0.92);
+  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(14, 17, 22, 0.1));
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --elev-card: 0 12px 40px rgba(27, 36, 51, 0.08);
+  --elev-overlay: 0 24px 64px rgba(27, 36, 51, 0.13);
+  --elev-lift: 0 16px 48px rgba(27, 36, 51, 0.12);
+  --art-blend: multiply;
+  --pill-mix: 70%;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #07080b;
+  --surface: #15171c;
+  --raised: #0e0f13;
+  --tile: #0a0b0e;
+  --sec-fill: #1a1d24;
+  --ink: #f5f6f8;
+  --ink-2: #a3a9b5;
+  --ink-3: #6b7280;
+  --accent: #4d7cff;
+  --on-accent: #ffffff;
+  --danger: #ff5a5a;
+  --warning: #ffc857;
+  --success: #3dd68c;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --glass-thin: rgba(255, 255, 255, 0.04);
+  --glass-card: rgba(255, 255, 255, 0.065);
+  --glass-overlay: rgba(30, 33, 40, 0.86);
+  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04));
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --elev-card: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --elev-overlay: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --elev-lift: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --art-blend: normal;
+  --pill-mix: 92%;
+}
+
+/* ---- Colour-blind palettes (tokens.json order: primary/open, warning, danger, success).
+   Also matches nested [data-theme] scopes so the palette wins over theme defaults. ---- */
+[data-cb='red-weak'],
+[data-cb='red-weak'] [data-theme],
+[data-cb='green-weak'],
+[data-cb='green-weak'] [data-theme] {
+  --accent: #0072b2;
+  --warning: #e69f00;
+  --danger: #d55e00;
+  --success: #56b4e9;
+}
+[data-cb='blue-weak'],
+[data-cb='blue-weak'] [data-theme] {
+  --accent: #d55e00;
+  --warning: #cc79a7;
+  --danger: #000000;
+  --success: #009e73;
+}
+[data-cb='blue-weak'] [data-theme='dark'],
+[data-cb='blue-weak'][data-theme='dark'] {
+  --danger: #ffffff;
+}
+[data-cb='greyscale'],
+[data-cb='greyscale'] [data-theme] {
+  --accent: #222222;
+  --warning: #666666;
+  --danger: #222222;
+  --success: #999999;
+}
+[data-cb='greyscale'] [data-theme='dark'],
+[data-cb='greyscale'][data-theme='dark'] {
+  --accent: #dddddd;
+  --on-accent: #000000;
+  --danger: #dddddd;
+}
+/* High contrast: black / white / yellow focus. */
+[data-cb='high-contrast'],
+[data-cb='high-contrast'] [data-theme] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --tile: #ffffff;
+  --ink: #000000;
+  --ink-2: #000000;
+  --ink-3: #3d3d3d;
+  --accent: #0047ff;
+  --danger: #b00000;
+  --warning: #6b4e00;
+  --success: #005c2e;
+  --line: #000000;
+  --line-strong: #000000;
+  --glass-thin: #ffffff;
+  --glass-card: #ffffff;
+  --glass-overlay: #ffffff;
+  --glass-edge: linear-gradient(#000, #000);
+  --focus: #ffd400;
+}
+[data-cb='high-contrast'] [data-theme='dark'],
+[data-cb='high-contrast'][data-theme='dark'] {
+  --bg: #000000;
+  --surface: #000000;
+  --raised: #000000;
+  --tile: #000000;
+  --ink: #ffffff;
+  --ink-2: #ffffff;
+  --ink-3: #c8c8c8;
+  --accent: #ffd400;
+  --on-accent: #000000;
+  --danger: #ff6b6b;
+  --warning: #ffd400;
+  --success: #5dff9e;
+  --line: #ffffff;
+  --line-strong: #ffffff;
+  --glass-thin: #000000;
+  --glass-card: #000000;
+  --glass-overlay: #000000;
+  --glass-edge: linear-gradient(#fff, #fff);
+}
+
+/* Derived values: recomputed on every element that can change the base colours. */
+:root,
+[data-theme],
+[data-cb] {
+  --focus: var(--accent);
+  --accent-btn: var(--accent);
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --glow: 0 8px 24px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+[data-cb='high-contrast'],
+[data-cb='high-contrast'] [data-theme] {
+  --focus: #ffd400;
+  --glow: none;
+}
+/* Filled accent buttons in dark: a deeper blue so white text passes 4.5:1. */
+[data-theme='dark'] {
+  --accent-btn: color-mix(in srgb, var(--accent) 80%, #000);
+}

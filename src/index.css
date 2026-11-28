@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/components.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Tailwind theme mapped to our CSS variables. Text sizes multiply by --ts
+   (the accessibility text-size setting: 1, 1.25, 1.5, 2). Spacing stays on a 4px grid. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-tile: var(--tile);
+  --color-sec: var(--sec-fill);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-weight-normal: var(--fw-normal);
+  --font-weight-medium: var(--fw-medium);
+
+  --spacing: 4px;
+
+  --radius-btn: 12px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-modal: 28px;
+
+  --text-mega: calc(84px * var(--ts));
+  --text-mega--line-height: calc(88px * var(--ts));
+  --text-mega--letter-spacing: -0.02em;
+  --text-stat: calc(52px * var(--ts));
+  --text-stat--line-height: calc(56px * var(--ts));
+  --text-hero: calc(44px * var(--ts));
+  --text-hero--line-height: calc(52px * var(--ts));
+  --text-display: calc(32px * var(--ts));
+  --text-display--line-height: calc(40px * var(--ts));
+  --text-h1: calc(24px * var(--ts));
+  --text-h1--line-height: calc(32px * var(--ts));
+  --text-h2: calc(18px * var(--ts));
+  --text-h2--line-height: calc(26px * var(--ts));
+  --text-body: calc(14px * var(--ts));
+  --text-body--line-height: calc(22px * var(--ts));
+  --text-label: calc(13px * var(--ts));
+  --text-label--line-height: calc(18px * var(--ts));
+  --text-caption: calc(12px * var(--ts));
+  --text-caption--line-height: calc(16px * var(--ts));
+
+  --shadow-card: var(--elev-card);
+  --shadow-overlay: var(--elev-overlay);
+  --shadow-lift: var(--elev-lift);
+  --shadow-glow: var(--glow);
+}
+
+@layer base {
+  :root {
+    --ts: 1;
+    --fw-normal: 400;
+    --fw-medium: 500;
+  }
+  :root[data-bold='true'] {
+    --fw-normal: 600;
+    --fw-medium: 600;
+  }
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: calc(14px * var(--ts));
+    line-height: calc(22px * var(--ts));
+    font-weight: var(--fw-normal);
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  /* Focus: visible ring everywhere on keyboard focus. "Strong focus ring" = 3px, 2px offset. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  :root[data-focus='strong'] :focus-visible {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+  [data-cb='high-contrast'] :focus-visible {
+    outline-width: 3px;
+    box-shadow: 0 0 0 5px #000;
+  }
+
+  /* Reduce motion: our toggle or the OS setting. */
+  :root[data-motion='reduce'] *,
+  :root[data-motion='reduce'] *::before,
+  :root[data-motion='reduce'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
