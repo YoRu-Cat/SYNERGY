@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react'
 import { useResolvedTheme } from '../../context/ThemeContext'
 import type { ArtName } from '../../data/types'
-import { cn } from '../../lib/utils'
+import { asset, cn } from '../../lib/utils'
 
 export type BgArt = 'topo-screen' | 'topo-hero' | 'topo-card' | 'wireframe-terrain'
 
 /** URL for a kit SVG in the current (or scoped) theme. */
 export function useArtUrl(name: ArtName | BgArt): string {
   const theme = useResolvedTheme()
-  return `/art/${theme}/${name}.svg`
+  return asset(`art/${theme}/${name}.svg`)
 }
 
 /** One of the wireframe sports props or backgrounds, used as-is from the kit. Decorative unless alt is given. */

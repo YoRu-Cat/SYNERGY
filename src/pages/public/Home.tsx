@@ -15,7 +15,7 @@ import { usePrefs } from '../../context/PrefsContext'
 import { useResolvedTheme, useTheme } from '../../context/ThemeContext'
 import type { ArtName } from '../../data/types'
 import { refreshSmoothScroll, smoothScrollTo } from '../../lib/smoothScroll'
-import { cn } from '../../lib/utils'
+import { asset, cn } from '../../lib/utils'
 import { HANDS } from './Intro'
 
 const SPORTS = ['FOOTBALL', 'CRICKET', 'BADMINTON', 'PADEL', 'TENNIS', 'GYM', 'RUNNING']
@@ -503,7 +503,7 @@ function Numbers() {
   return (
     <section aria-label="Synergy in numbers" className="px-8 max-md:px-5">
       <Reveal className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-ink px-10 py-16 text-bg max-md:px-6">
-        <img aria-hidden alt="" src={`/art/${inverse}/topo-screen.svg`} className="bg-effect absolute inset-0 size-full object-cover" />
+        <img aria-hidden alt="" src={asset(`art/${inverse}/topo-screen.svg`)} className="bg-effect absolute inset-0 size-full object-cover" />
         <dl className="relative grid grid-cols-3 gap-10 max-md:grid-cols-1">
           {stats.map(([n, l]) => (
             <div key={n}>

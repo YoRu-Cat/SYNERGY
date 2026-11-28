@@ -1,3 +1,8 @@
+/** URL for a file in public/, respecting the base path (e.g. /SYNERGY/ on GitHub Pages). */
+export function asset(path: string): string {
+  return import.meta.env.BASE_URL + path.replace(/^\//, '')
+}
+
 export function cn(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ')
 }

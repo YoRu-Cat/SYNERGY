@@ -8,7 +8,7 @@ import { Keys } from '../../components/ui/Kbd'
 import { usePrefs } from '../../context/PrefsContext'
 import { useResolvedTheme } from '../../context/ThemeContext'
 import { useHaptics } from '../../lib/haptics'
-import { cn } from '../../lib/utils'
+import { asset, cn } from '../../lib/utils'
 
 const MIN_MS = 1800
 const MAX_MS = 4000
@@ -16,7 +16,7 @@ const WINDUP_MS = 230
 const IMPACT_MS = 190
 const HOLD_MS = 1350
 const ART = ['football', 'cricket-ball', 'shuttlecock', 'racket', 'dumbbell', 'topo-hero', 'topo-screen', 'topo-card', 'wireframe-terrain']
-export const HANDS = { left: '/hands/hand-left.webp', right: '/hands/hand-right.webp', dap: '/hands/dap.webp' }
+export const HANDS = { left: asset('hands/hand-left.webp'), right: asset('hands/hand-right.webp'), dap: asset('hands/dap.webp') }
 
 const STATUS = [
   { at: 0, text: 'Warming up…' },
@@ -92,7 +92,7 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
       document.fonts?.ready ?? Promise.resolve(),
       document.fonts?.load?.('600 52px Outfit') ?? Promise.resolve(),
       document.fonts?.load?.('500 14px Inter') ?? Promise.resolve(),
-      ...ART.map((a) => loadImage(`/art/${theme}/${a}.svg`)),
+      ...ART.map((a) => loadImage(asset(`art/${theme}/${a}.svg`))),
       ...Object.values(HANDS).map(loadImage),
       preload(),
     ]
