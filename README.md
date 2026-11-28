@@ -23,7 +23,7 @@ The npm scripts call `node node_modules/...` directly, not `vite` or `tsc`. The 
 
 - **Log in:** any email and password works. An email starting with `admin` gets the admin account (Moderate tab). The password `wrong` shows the wrong-password error.
 - **Sign up:** `taken@example.com` shows the "email already used" state.
-- **Loading dap:** plays on your first visit. Add `?intro=1` to the address to play it again.
+- **Loading dap:** plays on your first visit, with a dap-up sound when the hands meet (tap "Tap for sound" the first time; browsers block sound until you click). Replay it from the Home footer, Settings, Ctrl K → "Replay intro", or `?intro=1`. Sound can be turned off in Accessibility → Sound effects.
 - **Offline state:** Settings → Simulate offline, or add `?offline=1` to any app address.
 - **Accessibility:** works before login at `/accessibility` (or Ctrl Alt A).
 - **Component kit:** `/kit` shows every component in light and dark.
