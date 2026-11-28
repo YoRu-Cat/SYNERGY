@@ -6,6 +6,7 @@ import { AuthLayout } from '../../components/layout/AuthLayout'
 import { Button } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
 import { ProgressBar } from '../../components/ui/Progress'
+import { Select } from '../../components/ui/Select'
 import { useApp } from '../../context/AppState'
 import { sportArt } from '../../data/sessions'
 import type { Skill, Sport } from '../../data/types'
@@ -138,17 +139,14 @@ export default function Onboarding() {
                 </button>
               ))}
             </div>
-            <label htmlFor="ob-area" className="mt-5 block text-label font-medium text-ink">
-              Your area
-            </label>
-            <div className="field-box mt-1.5">
-              <select id="ob-area" value={area} onChange={(e) => setArea(e.target.value)}>
-                {AREAS.map((a) => (
-                  <option key={a}>{a}</option>
-                ))}
-              </select>
-            </div>
-            <p className="mt-1.5 text-caption text-ink-2">We only show distance to other players, never your address.</p>
+            <Select
+              className="mt-5"
+              label="Your area"
+              value={area}
+              onChange={setArea}
+              options={AREAS.map((a) => ({ value: a, label: a }))}
+              helper="We only show distance to other players, never your address."
+            />
           </>
         )}
 

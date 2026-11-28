@@ -9,6 +9,7 @@ import { TextField } from '../../components/ui/Input'
 import { Modal } from '../../components/ui/Modal'
 import { Panel } from '../../components/ui/Page'
 import { Segmented } from '../../components/ui/Segmented'
+import { Select } from '../../components/ui/Select'
 import { useToast } from '../../components/ui/Toast'
 import { useApp } from '../../context/AppState'
 import type { Skill, Sport } from '../../data/types'
@@ -98,19 +99,13 @@ export default function Profile() {
           </div>
           <div className="mt-6 grid grid-cols-2 gap-5 max-sm:grid-cols-1">
             <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} error={tried ? nameError : undefined} autoComplete="name" />
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="area" className="text-label font-medium text-ink">
-                Area
-              </label>
-              <div className="field-box">
-                <select id="area" value={area} onChange={(e) => setArea(e.target.value)}>
-                  {AREAS.map((a) => (
-                    <option key={a}>{a}</option>
-                  ))}
-                </select>
-              </div>
-              <p className="text-caption text-ink-2">Players see distance, never your exact address.</p>
-            </div>
+            <Select
+              label="Area"
+              value={area}
+              onChange={setArea}
+              options={AREAS.map((a) => ({ value: a, label: a }))}
+              helper="Players see distance, never your exact address."
+            />
           </div>
           <label htmlFor="bio" className="mt-5 block text-label font-medium text-ink">
             About you

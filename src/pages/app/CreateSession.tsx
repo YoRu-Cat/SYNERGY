@@ -10,6 +10,7 @@ import { TextField } from '../../components/ui/Input'
 import { Modal } from '../../components/ui/Modal'
 import { Panel } from '../../components/ui/Page'
 import { Segmented } from '../../components/ui/Segmented'
+import { Select } from '../../components/ui/Select'
 import { useToast } from '../../components/ui/Toast'
 import { useApp } from '../../context/AppState'
 import { DEMO_NOW } from '../../data/players'
@@ -166,19 +167,17 @@ export default function CreateSession() {
           <div className="mt-4 grid grid-cols-3 gap-4 max-sm:grid-cols-1">
             <TextField label="Date" type="date" min={minDate} value={date} onChange={(e) => setDate(e.target.value)} error={errors.date} />
             <TextField label="Start time" type="time" value={time} step={900} onChange={(e) => setTime(e.target.value)} />
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="dur" className="text-label font-medium text-ink">
-                Length
-              </label>
-              <div className="field-box">
-                <select id="dur" value={hours} onChange={(e) => setHours(e.target.value)}>
-                  <option value="1">1 hour</option>
-                  <option value="1.5">1.5 hours</option>
-                  <option value="2">2 hours</option>
-                  <option value="3">3 hours</option>
-                </select>
-              </div>
-            </div>
+            <Select
+              label="Length"
+              value={hours}
+              onChange={setHours}
+              options={[
+                { value: '1', label: '1 hour' },
+                { value: '1.5', label: '1.5 hours' },
+                { value: '2', label: '2 hours' },
+                { value: '3', label: '3 hours' },
+              ]}
+            />
           </div>
 
           {clash && (
