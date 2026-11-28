@@ -21,8 +21,40 @@
         } catch (e) {}
       })();
     </script>
+    <style>
+      /* Shown only if the app's code never starts (network/CDN failure, wrong deploy, no JS). */
+      body { margin: 0; }
+      #boot-fail { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 24px;
+        font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; background: #f6f7f9; color: #0e1116; text-align: center; }
+      [data-theme='dark'] #boot-fail { background: #07080b; color: #f5f6f8; }
+      #boot-fail.show { display: flex; }
+      #boot-fail h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.01em; }
+      #boot-fail p { margin: 0 0 20px; opacity: 0.75; max-width: 420px; }
+      #boot-fail button { font: 600 14px system-ui, sans-serif; padding: 12px 20px; border: 0; border-radius: 12px; background: #2f5bff; color: #fff; cursor: pointer; }
+    </style>
   </head>
   <body>
+    <noscript>
+      <div style="padding:48px 24px;text-align:center;font:15px/1.5 system-ui,sans-serif">
+        <h1 style="font-size:26px;margin:0 0 8px">Synergy needs JavaScript</h1>
+        <p>Turn on JavaScript in your browser settings, then reload this page.</p>
+      </div>
+    </noscript>
+    <div id="boot-fail" role="alert">
+      <div>
+        <h1>Synergy couldn't load</h1>
+        <p>Check your internet connection and try again. If you're offline, the page will work once you're back.</p>
+        <button type="button" onclick="location.reload()">Reload</button>
+      </div>
+    </div>
+    <script>
+      // If the app hasn't started after 8 s (or its script fails), show the message instead of a blank page.
+      (function () {
+        function fail() { if (!window.__synergyBooted) document.getElementById('boot-fail').className = 'show'; }
+        window.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') fail(); }, true);
+        setTimeout(fail, 8000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

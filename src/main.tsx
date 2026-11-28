@@ -9,6 +9,9 @@ import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 
+// The app is running: tell index.html's boot fallback not to show its "couldn't load" message.
+;(window as Window & { __synergyBooted?: boolean }).__synergyBooted = true
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

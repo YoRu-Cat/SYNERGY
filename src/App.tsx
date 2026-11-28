@@ -9,6 +9,7 @@ import { PrefsProvider, usePrefs } from './context/PrefsContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { ScrollProgress, SmoothScroll } from './lib/smoothScroll'
 import { Intro } from './pages/public/Intro'
+import { AppErrorBoundary, RouteErrorScreen } from './pages/ErrorScreens'
 import { NotFound, PublicAccessibility } from './pages/PublicPages'
 
 const loadHome = () => import('./pages/public/Home')
@@ -97,6 +98,7 @@ function Root() {
 const router = createBrowserRouter([
   {
     element: <Root />,
+    errorElement: <RouteErrorScreen />,
     children: [
       { path: '/', element: <Landing /> },
       { path: '/login', element: <Login /> },
@@ -108,6 +110,7 @@ const router = createBrowserRouter([
       {
         path: '/app',
         element: <AppLayout />,
+        errorElement: <RouteErrorScreen />,
         children: [
           { index: true, element: <AppHome /> },
           { path: 'players', element: <Players /> },
@@ -146,13 +149,15 @@ function Providers({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <PrefsProvider>
-        <Providers>
-          <RouterProvider router={router} />
-          <Narrator />
-        </Providers>
-      </PrefsProvider>
-    </ThemeProvider>
+    <AppErrorBoundary>
+      <ThemeProvider>
+        <PrefsProvider>
+          <Providers>
+            <RouterProvider router={router} />
+            <Narrator />
+          </Providers>
+        </PrefsProvider>
+      </ThemeProvider>
+    </AppErrorBoundary>
   )
 }
