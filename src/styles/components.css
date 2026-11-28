@@ -406,6 +406,20 @@ main[data-offline] > div {
 :root[data-theme='dark'] .hand-img {
   filter: invert(1) hue-rotate(180deg) saturate(1.2);
 }
+/* Forearms dissolve into the background toward the frame edges, so the hands never look cut out.
+   Each image gets its own fade, centred on where its hand is. */
+.hand-fade-left {
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 64% 44%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 64% at 64% 44%, #000 55%, transparent 100%);
+}
+.hand-fade-right {
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 44% 56%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 64% at 44% 56%, #000 55%, transparent 100%);
+}
+.hand-fade-dap {
+  -webkit-mask-image: radial-gradient(ellipse 55% 58% at 48% 44%, #000 46%, transparent 98%);
+  mask-image: radial-gradient(ellipse 55% 58% at 48% 44%, #000 46%, transparent 98%);
+}
 .hand-img {
   user-select: none;
   -webkit-user-drag: none;

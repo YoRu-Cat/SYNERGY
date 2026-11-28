@@ -7,6 +7,7 @@ const PATTERNS = {
   success: [20, 40, 20],
   error: [200],
   tap: [10],
+  impact: [35, 45, 90],
 } as const
 
 /** navigator.vibrate with our patterns, scaled by the Haptic strength setting (0–100, 60 = 1×). */

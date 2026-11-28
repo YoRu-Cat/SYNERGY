@@ -121,13 +121,9 @@ function Hero() {
       <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-[1.25fr_1fr] items-center gap-10 px-8 max-lg:grid-cols-1 max-md:px-5">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}>
           <div data-scroll data-scroll-speed="-0.05">
-          <p className="glass-thin inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-label font-medium text-ink">
-            <span className="size-2 rounded-full bg-success animate-[live-dot_1.6s_ease-out_infinite]" aria-hidden />
-            Games happening near you in Lahore, right now
-          </p>
           <h1
             id="hero-h"
-            className="mt-6 font-display font-semibold tracking-[-0.02em] text-ink"
+            className="font-display font-semibold tracking-[-0.02em] text-ink"
             style={{ fontSize: 'calc(clamp(40px, 5.4vw, 84px) * var(--ts))', lineHeight: 1.05 }}
           >
             <span className="block sm:whitespace-nowrap">Find your game.</span>
