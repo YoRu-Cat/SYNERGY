@@ -4,6 +4,8 @@ The frontend for Synergy, our HCI project (FAST NUCES Lahore). It's a clickable 
 
 Team: Kasim Zeeshan Alvi, Muhammad Hadi, Muhammad Hamdan, Muhammad Ahmed.
 
+**Live site:** https://yoru-cat.github.io/SYNERGY/. Every push to `main` deploys there through `.github/workflows/deploy.yml`.
+
 ## Run it
 
 You need Node.js 20 or newer.
