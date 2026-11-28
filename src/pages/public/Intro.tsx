@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { FastForward } from 'lucide-react'
+import { FastForward, Volume2, VolumeX } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Art } from '../../components/layout/Art'
 import { Wordmark } from '../../components/layout/Wordmark'
@@ -8,6 +8,7 @@ import { Keys } from '../../components/ui/Kbd'
 import { usePrefs } from '../../context/PrefsContext'
 import { useResolvedTheme } from '../../context/ThemeContext'
 import { useHaptics } from '../../lib/haptics'
+import { lockScroll, unlockScroll } from '../../lib/smoothScroll'
 import { asset, cn } from '../../lib/utils'
 
 const MIN_MS = 1800
@@ -16,6 +17,9 @@ const WINDUP_MS = 230
 const IMPACT_MS = 190
 const HOLD_MS = 1350
 const ART = ['football', 'cricket-ball', 'shuttlecock', 'racket', 'dumbbell', 'topo-hero', 'topo-screen', 'topo-card', 'wireframe-terrain']
+export const DAP_SOUND = asset('sounds/dap-up.mp3')
+/** The slap in the clip peaks ~60 ms in, so start it this much before the hands lock. */
+const SOUND_LEAD_MS = 50
 export const HANDS = { left: asset('hands/hand-left.webp'), right: asset('hands/hand-right.webp'), dap: asset('hands/dap.webp') }
 
 const STATUS = [
@@ -42,6 +46,16 @@ const CLASP = { x: 0.48, y: 0.36 }
 const HW = 'max(90vw, 135vh)'
 
 type Phase = 'loading' | 'windup' | 'impact' | 'hold' | 'exit'
+
+function loadAudio(a: HTMLAudioElement): Promise<void> {
+  return new Promise((resolve) => {
+    const done = () => resolve()
+    a.addEventListener('canplaythrough', done, { once: true })
+    a.addEventListener('error', done, { once: true })
+    window.setTimeout(done, 2500)
+    a.load()
+  })
+}
 
 function loadImage(src: string): Promise<void> {
   return new Promise((resolve) => {
@@ -70,8 +84,48 @@ const SPARKS = Array.from({ length: 18 }, (_, i) => {
  */
 export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onReveal?: () => void; preload: () => Promise<unknown> }) {
   const theme = useResolvedTheme()
-  const { reducedMotion } = usePrefs()
+  const { reducedMotion, prefs, set } = usePrefs()
   const buzz = useHaptics()
+  const audio = useRef<HTMLAudioElement | null>(null)
+  if (!audio.current && typeof Audio !== 'undefined') {
+    audio.current = new Audio(DAP_SOUND)
+    audio.current.preload = 'auto'
+    audio.current.volume = 0.85
+  }
+  // Browsers only allow sound after the visitor has clicked or tapped the page.
+  const [canPlay, setCanPlay] = useState(
+    () => (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ?? false,
+  )
+  const soundOn = prefs.sound && canPlay
+  const playDap = useCallback(() => {
+    const a = audio.current
+    if (!a || !prefs.sound) return
+    a.currentTime = 0
+    void a.play().catch(() => undefined)
+  }, [prefs.sound])
+  const toggleSound = () => {
+    const a = audio.current
+    if (soundOn) {
+      set('sound', false)
+      return
+    }
+    set('sound', true)
+    setCanPlay(true)
+    if (a) {
+      // Prime the element inside the tap so the later play() is allowed everywhere (incl. iOS).
+      a.muted = true
+      void a
+        .play()
+        .then(() => {
+          a.pause()
+          a.currentTime = 0
+          a.muted = false
+        })
+        .catch(() => {
+          a.muted = false
+        })
+    }
+  }
   const [progress, setProgress] = useState(0)
   const [phase, setPhase] = useState<Phase>('loading')
   const settled = useRef(0)
@@ -94,6 +148,7 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
       document.fonts?.load?.('500 14px Inter') ?? Promise.resolve(),
       ...ART.map((a) => loadImage(asset(`art/${theme}/${a}.svg`))),
       ...Object.values(HANDS).map(loadImage),
+      ...(audio.current ? [loadAudio(audio.current)] : []),
       preload(),
     ]
     total.current = tasks.length
@@ -133,6 +188,25 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
     if (phase === 'hold') t = window.setTimeout(finish, reducedMotion ? 450 : HOLD_MS)
     return () => window.clearTimeout(t)
   }, [phase, finish, reducedMotion, buzz])
+
+  // The slap lands just before the hands lock (or when the still clasp appears with reduce motion).
+  useEffect(() => {
+    if (phase === 'impact') {
+      const t = window.setTimeout(playDap, Math.max(0, (IMPACT_MS / 1000) * SWAP_AT * 1000 - SOUND_LEAD_MS))
+      return () => window.clearTimeout(t)
+    }
+    if (phase === 'hold' && reducedMotion) playDap()
+  }, [phase, reducedMotion, playDap])
+
+  // Keep the page behind the intro from scrolling; stop the sound if the intro is skipped early.
+  useEffect(() => {
+    lockScroll()
+    const a = audio.current
+    return () => {
+      unlockScroll()
+      if (a && !a.paused) window.setTimeout(() => a.pause(), 1200)
+    }
+  }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && finish()
@@ -196,6 +270,16 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
       <div className="absolute left-6 top-6 z-10 sm:left-8 sm:top-7">
         <Wordmark size={30} />
       </div>
+
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-pressed={soundOn}
+        className="btn btn-ghost glass-thin btn-sm absolute right-6 top-6 z-20 sm:top-7"
+      >
+        <Icon as={soundOn ? Volume2 : VolumeX} size={17} />
+        {soundOn ? 'Sound on' : prefs.sound ? 'Tap for sound' : 'Sound off'}
+      </button>
 
       {/* Hands. No transform on this frame: it would isolate the blend modes. */}
       <div aria-hidden className="absolute inset-0">
@@ -302,6 +386,18 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
       <div className="absolute inset-x-0 bottom-[8vh] z-10 flex justify-center px-6">
         <div className="relative flex w-[360px] max-w-full flex-col items-center text-center">
           <div aria-hidden className="absolute -inset-x-16 -inset-y-10 rounded-full bg-bg/85 blur-2xl" />
+          <AnimatePresence>
+            {burst && prefs.captions && prefs.sound && (
+              <motion.span
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="absolute -top-11 rounded-full bg-ink px-3 py-1 text-caption font-semibold text-bg"
+              >
+                ♪ Dap up, with echo
+              </motion.span>
+            )}
+          </AnimatePresence>
           <motion.p
             className={cn('relative font-display text-[52px] font-semibold leading-none tracking-[-0.02em] tabular-nums', clasped ? 'text-accent' : 'text-ink')}
             animate={burst && !reducedMotion ? { scale: [1, 1.18, 1] } : { scale: 1 }}

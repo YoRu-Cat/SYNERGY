@@ -14,6 +14,8 @@ export interface Prefs {
   haptics: boolean
   hapticStrength: number // 0–100
   captions: boolean
+  /** Sound effects (the intro's dap). */
+  sound: boolean
   strongFocus: boolean
   reduceMotion: boolean
   performance: boolean
@@ -29,6 +31,7 @@ export const DEFAULT_PREFS: Prefs = {
   haptics: true,
   hapticStrength: 60,
   captions: false,
+  sound: true,
   strongFocus: false,
   reduceMotion: false,
   performance: false,

@@ -1,4 +1,4 @@
-import { Bold, Captions, Contrast, Eye, Focus, Hand, RotateCcw, Type, Vibrate, Volume2, Wind } from 'lucide-react'
+import { Bold, Captions, Contrast, Eye, Focus, Hand, Music, RotateCcw, Type, Vibrate, Volume2, Wind } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { DEFAULT_PREFS, usePrefs, type ColorBlindMode, type NarrationSpeed, type Prefs, type TextSize } from '../../context/PrefsContext'
 import { canVibrate, useHaptics } from '../../lib/haptics'
@@ -57,7 +57,7 @@ export function AccessibilityPanel() {
     before.current = prefs
   })
 
-  const sw = (key: 'bold' | 'narration' | 'haptics' | 'captions' | 'strongFocus' | 'reduceMotion', id: string) => (
+  const sw = (key: 'bold' | 'narration' | 'haptics' | 'captions' | 'sound' | 'strongFocus' | 'reduceMotion', id: string) => (
     <Switch checked={prefs[key]} onChange={(v) => set(key, v)} labelledBy={`${id}-t`} describedBy={`${id}-d`} />
   )
 
@@ -175,6 +175,7 @@ export function AccessibilityPanel() {
           )}
         </Row>
         <Row id="cap" icon={Captions} title="Captions" description="Shows text for voice notes and anything with sound." control={sw('captions', 'cap')} />
+        <Row id="snd" icon={Music} title="Sound effects" description="Plays the dap sound when the hands meet in the intro." control={sw('sound', 'snd')} />
         {canVibrate ? (
           <Row id="hap" icon={Vibrate} title="Haptic feedback" description="A short buzz when something works, a long one when it doesn't." control={sw('haptics', 'hap')}>
             {prefs.haptics && (
