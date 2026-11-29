@@ -33,7 +33,7 @@ University HCI project (FAST NUCES Lahore). Team: Kasim Zeeshan Alvi, Muhammad H
 - **Kit folder next to this file** (`6 Website kit/`):
   - `tokens.json` — colours (light + dark), glass recipes, radii, colour-blind palettes.
   - `assets/art/light/*.svg` and `assets/art/dark/*.svg` — the wireframe 3D sports props (football, cricket ball, shuttlecock, racket, dumbbell), the wireframe terrain and the topographic line backgrounds. Use these files as they are; do not redraw them.
-  - `assets/hands/` — the three hand images for the loading screen, already exported from Figma (1536×1024 PNG, white background): `hand-left.png` (forearm rising from the lower left), `hand-right.png` (forearm coming down from the upper right, palm side) and `dap.png` (the two hands clasped). See 6.1.
+  - `assets/hands/` — the three hand images for the loading screen, already exported from Figma (1536×1024 PNG, white background, lines already toned to the matte slate blue): `hand-left.png` (forearm rising from the lower left), `hand-right.png` (forearm coming down from the upper right, palm side) and `dap.png` (the two hands clasped). See 6.1.
 
 ## 3. Stack
 
@@ -49,40 +49,48 @@ Put these in `src/styles/tokens.css` as CSS variables on `:root` (light) and `[d
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--bg` | `#F6F7F9` | `#07080B` |
-| `--surface` | `#FFFFFF` | `#15171C` |
-| `--raised` | `#FFFFFF` | `#0E0F13` |
-| `--tile` | `#EDF0F5` | `#0A0B0E` |
-| `--ink` (text 1) | `#0E1116` | `#F5F6F8` |
-| `--ink-2` (secondary) | `#5B6270` | `#A3A9B5` |
-| `--ink-3` (disabled) | `#9AA1AD` | `#6B7280` |
-| `--accent` | `#2F5BFF` | `#4D7CFF` |
-| `--on-accent` | `#FFFFFF` | `#FFFFFF` |
-| `--danger` | `#E5484D` | `#FF5A5A` |
-| `--warning` | `#C27C0E` | `#FFC857` |
-| `--scrim` | `rgba(14,17,22,.32)` | `rgba(0,0,0,.6)` |
+| `--bg` | `#F2F1EE` | `#1B1D21` |
+| `--surface` | `#FAF9F7` | `#25282D` |
+| `--raised` | `#FAF9F7` | `#202327` |
+| `--tile` | `#ECEAE6` | `#2A2D33` |
+| `--ink` (text 1) | `#2E3138` | `#E7E5E0` |
+| `--ink-2` (secondary) | `#6A6F78` | `#A9ADB3` |
+| `--ink-3` (disabled) | `#A4A8AF` | `#7C8088` |
+| `--accent` | `#5B6FA8` | `#8494C8` |
+| `--on-accent` | `#FAF9F7` | `#1B1D21` |
+| `--danger` | `#B4564F` | `#C9736C` |
+| `--warning` | `#A8823F` | `#CDB074` |
+| `--success` | `#5E8B68` | `#86A88F` |
+| `--line` | `#DCD9D3` | `#34373D` |
+| `--scrim` | `rgba(46,49,56,.28)` | `rgba(0,0,0,.5)` |
 
-- **Colour rule 6 : 3 : 1.** 60% white or bg surfaces, 30% ink (text, lines, wireframes), 10% accent. Accent is only for the **one** primary action on a screen, focus rings and active nav. Never two blue primary buttons on one screen.
+- **Matte, not sharp.** People found the first palette (pure white, near-black, electric blue, neon glows) overwhelming, so the whole design is now matte:
+  - no pure `#FFFFFF` or `#000000` anywhere
+  - accent glows at most 4–6% opacity, never a neon halo
+  - topographic lines and the wireframe terrain at about 60% of their file opacity
+  - soft, low shadows
+  - in dark mode, text on the accent is dark (`--on-accent`), not white
+- **Colour rule 6 : 3 : 1.** 60% soft off-white or bg surfaces, 30% soft charcoal ink (text, lines, wireframes), 10% muted slate-blue accent. Accent is only for the **one** primary action on a screen, focus rings and active nav. Never two blue primary buttons on one screen.
 - **Liquid glass**, 3 levels (see `tokens.json`):
   - thin (top bar, chips, inputs)
   - card (cards, rail, panels)
   - overlay (modals, menus, toasts)
 
-  Each level is a translucent white fill + `backdrop-filter: blur()` + a 1px gradient edge + a soft shadow. Provide a solid fallback when "Performance mode" is on or `backdrop-filter` is unsupported.
+  Each level is a translucent off-white fill + `backdrop-filter: blur()` + a 1px gradient edge + a soft shadow. Provide a solid fallback when "Performance mode" is on or `backdrop-filter` is unsupported.
 - **Radii:** buttons and inputs 12, cards 20, panels 24, modals 28, chips and pills fully round.
 - **Type scale:**
   - Hero 44/52, Display 32/40, H1 24/32, H2 18/26: Outfit 600.
   - Body 14/22, Label 13/18 (Inter 500), Caption 12/16: Inter.
   - Minimum text size 12px.
 - **4px grid.** App frame: a 104px rail on the left, a 64px glass top bar, content starting at 116px from the left edge, 12px gaps around the rail and the top bar.
-- **Backgrounds:** every screen sits on `topo-screen.svg` (topographic contour lines) with one soft accent glow (a blurred ellipse at about 7% opacity). Auth and home hero use `topo-hero.svg` and `wireframe-terrain.svg`.
+- **Backgrounds:** every screen sits on `topo-screen.svg` (topographic contour lines) with one very faint accent glow (a blurred ellipse at about 4% opacity). Auth and home hero use `topo-hero.svg` and `wireframe-terrain.svg`.
 - **Status always = icon + word**, never colour alone (Open, Almost full, Full, Pending, Sold, Suspended, Approved, Reported, Draft, Online).
 
 ## 5. Layout and components
 
 Build these first in `src/components/`, matching page 3 of Figma:
-- **Buttons:** Primary, Secondary, Ghost, Danger, Danger filled, Disabled. Height 44, radius 12; Primary has a soft accent glow.
-- **Inputs:** Default, Focus (accent ring + glow), Error (danger text under the field, specific message), Valid, Disabled. Label above, helper below.
+- **Buttons:** Primary, Secondary, Ghost, Danger, Danger filled, Disabled. Height 44, radius 12; Primary is a flat matte fill with no glow.
+- **Inputs:** Default, Focus (accent ring, no glow), Error (danger text under the field, specific message), Valid, Disabled. Label above, helper below.
 - **Chips** (default / selected / removable), **pills** (status, skill), **segmented control**, **toggle**, **dropdown chip**, **kbd** key cap, **tooltip**, **toast** (with Undo + close), **progress bar**, **skeleton card**, **avatar** (initials, online dot, ring), **avatar stack**.
 - **Nav rail** (Home, Players, Sessions, Market, Messages; Settings and Help at the bottom; admin variant adds Moderate). The active item gets an accent tint, an accent icon and a left indicator bar.
 - **Top bar** (title, optional Back, search field showing `Ctrl K`, theme toggle sun/moon, bell with a badge, avatar). Glass level 1.
@@ -96,7 +104,7 @@ Use real routes so the back button works. The codes in brackets are the Figma fr
 ### 6.1 `/` (first visit) — Loading screen with the dap [00a–00d]
 The signature moment. It must feel smooth and premium.
 
-- **Background:** `topo-hero.svg` on `--bg`, a soft accent glow in the middle.
+- **Background:** `topo-hero.svg` on `--bg` at reduced opacity, a very faint accent glow (about 5%) in the middle.
 - **Top left:** the **Synergy** wordmark (Outfit 700; the last letter "y" is accent).
 - **Hands:**
   - Left hand: `hand-left.png`, a forearm rising from the **lower left**, open hand.
@@ -120,7 +128,6 @@ A scrolling marketing page. It should look like a top agency built it, not like 
 
 - **Fixed glass top nav,** inset 16px: wordmark · How it works · Features · Accessibility (these scroll to sections) · Log in (ghost) · Get started (primary).
 - **Hero** (full viewport):
-  - A live pill "Games happening near you in Lahore, right now" with a pulsing dot.
   - Headline "Find your game. / Find your people." Outfit 84/88, letter-spacing −2%, "people." in accent.
   - A sub line.
   - "Get started — it's free" (primary → `/signup`) and "I have an account" (secondary → `/login`).
