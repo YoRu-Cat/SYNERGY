@@ -497,3 +497,76 @@ main[data-offline] > div {
     display: none;
   }
 }
+
+/* ---------- Nav rail: fits short screens and large text ----------
+   The rail measures its own height (container query) and steps down: tighter spacing, then icons only
+   (names stay in tooltips and for screen readers), then tighter still. If it still can't fit, it scrolls.
+   Only from 768px up: below that it is the bottom tab bar. */
+@media (min-width: 768px) {
+  .rail {
+    container: rail / size;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+}
+@container rail (max-height: 680px) {
+  :root:is([data-ts='100'], :not([data-ts])) .rail-item { padding-block: 6px; }
+  :root:is([data-ts='100'], :not([data-ts])) .rail-list { gap: 2px; }
+  :root:is([data-ts='100'], :not([data-ts])) .rail-logo { margin-bottom: 12px; }
+}
+@container rail (max-height: 580px) {
+  :root:is([data-ts='100'], :not([data-ts])) .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root:is([data-ts='100'], :not([data-ts])) .rail-item { padding-block: 9px; }
+  :root:is([data-ts='100'], :not([data-ts])) .rail-logo { margin-bottom: 10px; }
+}
+@container rail (max-height: 460px) {
+  :root:is([data-ts='100'], :not([data-ts])) .rail-item { padding-block: 5px; }
+  :root:is([data-ts='100'], :not([data-ts])) .rail-logo { margin-bottom: 6px; transform: scale(0.82); }
+}
+@container rail (max-height: 760px) {
+  :root[data-ts='125'] .rail-item { padding-block: 6px; }
+  :root[data-ts='125'] .rail-list { gap: 2px; }
+  :root[data-ts='125'] .rail-logo { margin-bottom: 12px; }
+}
+@container rail (max-height: 650px) {
+  :root[data-ts='125'] .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root[data-ts='125'] .rail-item { padding-block: 9px; }
+  :root[data-ts='125'] .rail-logo { margin-bottom: 10px; }
+}
+@container rail (max-height: 500px) {
+  :root[data-ts='125'] .rail-item { padding-block: 5px; }
+  :root[data-ts='125'] .rail-logo { margin-bottom: 6px; transform: scale(0.82); }
+}
+@container rail (max-height: 840px) {
+  :root[data-ts='150'] .rail-item { padding-block: 6px; }
+  :root[data-ts='150'] .rail-list { gap: 2px; }
+  :root[data-ts='150'] .rail-logo { margin-bottom: 12px; }
+}
+@container rail (max-height: 730px) {
+  :root[data-ts='150'] .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root[data-ts='150'] .rail-item { padding-block: 9px; }
+  :root[data-ts='150'] .rail-logo { margin-bottom: 10px; }
+}
+@container rail (max-height: 540px) {
+  :root[data-ts='150'] .rail-item { padding-block: 5px; }
+  :root[data-ts='150'] .rail-logo { margin-bottom: 6px; transform: scale(0.82); }
+}
+@container rail (max-height: 1000px) {
+  :root[data-ts='200'] .rail-item { padding-block: 6px; }
+  :root[data-ts='200'] .rail-list { gap: 2px; }
+  :root[data-ts='200'] .rail-logo { margin-bottom: 12px; }
+}
+@container rail (max-height: 880px) {
+  :root[data-ts='200'] .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root[data-ts='200'] .rail-item { padding-block: 9px; }
+  :root[data-ts='200'] .rail-logo { margin-bottom: 10px; }
+}
+@container rail (max-height: 640px) {
+  :root[data-ts='200'] .rail-item { padding-block: 5px; }
+  :root[data-ts='200'] .rail-logo { margin-bottom: 6px; transform: scale(0.82); }
+}

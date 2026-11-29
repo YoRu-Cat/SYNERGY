@@ -60,7 +60,7 @@ function RailLink({ item, active }: { item: RailItem; active: boolean }) {
         aria-current={active ? 'page' : undefined}
         data-coach={item.key}
         className={cn(
-          'group relative flex w-full flex-col items-center gap-1 rounded-[14px] px-1 py-2.5 transition-colors',
+          'rail-item group relative flex w-full flex-col items-center gap-1 rounded-[14px] px-1 py-2.5 transition-colors',
           'max-lg:py-3 max-md:py-2',
           active ? 'bg-accent/10 text-ink' : 'text-ink-2 hover:bg-ink/5 hover:text-ink',
         )}
@@ -68,7 +68,7 @@ function RailLink({ item, active }: { item: RailItem; active: boolean }) {
         {active && (
           <span
             aria-hidden
-            className="absolute -left-3 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-accent max-md:hidden"
+            className="absolute -left-3 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-accent max-lg:-left-2 max-md:hidden"
           />
         )}
         <span className="relative">
@@ -82,7 +82,7 @@ function RailLink({ item, active }: { item: RailItem; active: boolean }) {
             </span>
           ) : null}
         </span>
-        <span className={cn('text-caption font-medium max-lg:sr-only max-md:not-sr-only max-md:text-[11px]', active && 'font-semibold')}>
+        <span className={cn('rail-label text-caption font-medium max-lg:sr-only max-md:not-sr-only max-md:text-[11px]', active && 'font-semibold')}>
           {item.label}
           {item.badge ? <span className="sr-only">, {item.badge} unread</span> : null}
         </span>
@@ -102,6 +102,7 @@ interface NavRailProps {
 
 /**
  * Left rail (104px). ≤1024px: icons only. ≤768px: bottom tab bar (main items only).
+ * On short screens (or large text) it compacts by height, then scrolls; see .rail in components.css.
  * Positioning is done by the parent (AppShell), so /kit can render it inline.
  */
 export function NavRail({ admin, unread = 2, active, className }: NavRailProps) {
@@ -114,24 +115,24 @@ export function NavRail({ admin, unread = 2, active, className }: NavRailProps) 
     <nav
       aria-label="Main"
       className={cn(
-        'glass-card flex w-[var(--rail-w)] flex-col items-center rounded-panel px-3 py-4',
+        'rail glass-card flex w-[var(--rail-w)] flex-col items-center rounded-panel px-3 py-4',
         'max-lg:w-[76px] max-lg:px-2',
         'max-md:w-auto max-md:flex-row max-md:rounded-[22px] max-md:px-2 max-md:py-1.5',
         className,
       )}
     >
-      <Link to="/app" className="mb-6 rounded-[14px] max-md:hidden">
+      <Link to="/app" className="rail-logo mb-6 shrink-0 rounded-[14px] max-md:hidden">
         <span className="sr-only">Synergy home</span>
         <LogoMark />
       </Link>
-      <ul className="flex w-full flex-col gap-1.5 max-md:flex-row max-md:gap-0.5">
+      <ul className="rail-list flex w-full shrink-0 flex-col gap-1.5 max-md:flex-row max-md:gap-0.5">
         {main.map((item) => (
           <li key={item.key} className="flex max-md:flex-1">
             <RailLink item={item} active={current === item.key} />
           </li>
         ))}
       </ul>
-      <ul className="mt-auto flex w-full flex-col gap-1.5 max-md:hidden">
+      <ul className="rail-list mt-auto flex w-full shrink-0 flex-col gap-1.5 max-md:hidden">
         {BOTTOM.map((item) => (
           <li key={item.key} className="flex">
             <RailLink item={item} active={current === item.key} />
