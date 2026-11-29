@@ -105,7 +105,7 @@ function StepDots({ step }: { step: number }) {
           <span
             className={cn(
               'grid size-6 place-items-center rounded-full text-[11px] font-bold',
-              i < step ? 'bg-success text-white' : i === step ? 'bg-ink text-bg' : 'bg-ink/8 text-ink-2',
+              i < step ? 'bg-success text-on-accent' : i === step ? 'bg-ink text-bg' : 'bg-ink/8 text-ink-2',
             )}
           >
             {i < step ? <Icon as={Check} size={13} /> : i + 1}
@@ -227,7 +227,7 @@ function BuyDialog({ listing, open, onClose }: { listing: Listing; open: boolean
                   'mt-1.5 w-full resize-none rounded-btn bg-surface px-3.5 py-2.5 text-ink outline-none placeholder:text-ink-3',
                   tried && address.trim().length < 8
                     ? 'shadow-[inset_0_0_0_1.5px_var(--danger)]'
-                    : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus:shadow-[inset_0_0_0_1.5px_var(--accent),0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent)]',
+                    : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus:shadow-[inset_0_0_0_1.5px_var(--accent)]',
                 )}
               />
               <p id={`${addrId}-msg`} className={cn('mt-1 text-caption', tried && address.trim().length < 8 ? 'font-medium text-danger' : 'text-ink-2')}>

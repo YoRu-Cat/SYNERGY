@@ -4,63 +4,64 @@
 
 :root,
 [data-theme='light'] {
+  /* Matte palette (kit/MATTE_UPDATE.md, 29 Nov): soft off-white, charcoal ink, muted slate blue. */
   color-scheme: light;
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --raised: #ffffff;
-  --tile: #edf0f5;
-  --sec-fill: #e4e7ec;
-  --ink: #0e1116;
-  --ink-2: #5b6270;
-  --ink-3: #9aa1ad;
-  --accent: #2f5bff;
-  --on-accent: #ffffff;
-  --danger: #e5484d;
-  --warning: #c27c0e;
-  --success: #1f8a55;
-  --scrim: rgba(14, 17, 22, 0.32);
-  --line: rgba(14, 17, 22, 0.1);
-  --line-strong: rgba(14, 17, 22, 0.18);
+  --bg: #f2f1ee;
+  --surface: #faf9f7;
+  --raised: #faf9f7;
+  --tile: #eceae6;
+  --sec-fill: #e6e4df;
+  --ink: #2e3138;
+  --ink-2: #686d76; /* kit: #6a6f78, darkened a hair so it passes 4.5:1 on --bg */
+  --ink-3: #a4a8af;
+  --accent: #5b6fa8;
+  --on-accent: #faf9f7;
+  --danger: #b4564f;
+  --warning: #a8823f;
+  --success: #5e8b68;
+  --scrim: rgba(46, 49, 56, 0.28);
+  --line: rgba(46, 49, 56, 0.1);
+  --line-strong: rgba(46, 49, 56, 0.16);
 
-  --glass-thin: rgba(255, 255, 255, 0.62);
-  --glass-card: rgba(255, 255, 255, 0.74);
-  --glass-overlay: rgba(255, 255, 255, 0.92);
-  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(14, 17, 22, 0.1));
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --elev-card: 0 12px 40px rgba(27, 36, 51, 0.08);
-  --elev-overlay: 0 24px 64px rgba(27, 36, 51, 0.13);
-  --elev-lift: 0 16px 48px rgba(27, 36, 51, 0.12);
+  --glass-thin: rgba(250, 249, 247, 0.62);
+  --glass-card: rgba(250, 249, 247, 0.78);
+  --glass-overlay: rgba(250, 249, 247, 0.94);
+  --glass-edge: linear-gradient(180deg, rgba(250, 249, 247, 1), rgba(46, 49, 56, 0.08));
+  --glass-inset: inset 0 1px 0 rgba(250, 249, 247, 0.85);
+  --elev-card: 0 10px 32px rgba(46, 49, 56, 0.07);
+  --elev-overlay: 0 20px 56px rgba(46, 49, 56, 0.12);
+  --elev-lift: 0 14px 40px rgba(46, 49, 56, 0.1);
   --art-blend: multiply;
   --pill-mix: 70%;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #07080b;
-  --surface: #15171c;
-  --raised: #0e0f13;
-  --tile: #0a0b0e;
-  --sec-fill: #1a1d24;
-  --ink: #f5f6f8;
-  --ink-2: #a3a9b5;
-  --ink-3: #6b7280;
-  --accent: #4d7cff;
-  --on-accent: #ffffff;
-  --danger: #ff5a5a;
-  --warning: #ffc857;
-  --success: #3dd68c;
-  --scrim: rgba(0, 0, 0, 0.6);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --bg: #1b1d21;
+  --surface: #25282d;
+  --raised: #202327;
+  --tile: #1f2125;
+  --sec-fill: #2a2d33;
+  --ink: #e7e5e0;
+  --ink-2: #a9adb3;
+  --ink-3: #7c8088;
+  --accent: #8494c8;
+  --on-accent: #1b1d21;
+  --danger: #c9736c;
+  --warning: #cdb074;
+  --success: #86a88f;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --line: rgba(231, 229, 224, 0.09);
+  --line-strong: rgba(231, 229, 224, 0.16);
 
-  --glass-thin: rgba(255, 255, 255, 0.04);
-  --glass-card: rgba(255, 255, 255, 0.065);
-  --glass-overlay: rgba(30, 33, 40, 0.86);
-  --glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04));
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --elev-card: 0 12px 40px rgba(0, 0, 0, 0.5);
-  --elev-overlay: 0 24px 64px rgba(0, 0, 0, 0.6);
-  --elev-lift: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --glass-thin: rgba(250, 249, 247, 0.04);
+  --glass-card: rgba(250, 249, 247, 0.06);
+  --glass-overlay: rgba(43, 46, 52, 0.9);
+  --glass-edge: linear-gradient(180deg, rgba(250, 249, 247, 0.2), rgba(250, 249, 247, 0.04));
+  --glass-inset: inset 0 1px 0 rgba(250, 249, 247, 0.05);
+  --elev-card: 0 10px 32px rgba(0, 0, 0, 0.35);
+  --elev-overlay: 0 20px 56px rgba(0, 0, 0, 0.45);
+  --elev-lift: 0 14px 40px rgba(0, 0, 0, 0.45);
   --art-blend: normal;
   --pill-mix: 92%;
 }
@@ -152,14 +153,11 @@
   --accent-btn: var(--accent);
   --electric: var(--accent);
   --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
-  --glow: 0 8px 24px color-mix(in srgb, var(--accent) 32%, transparent);
+  --glow: 0 4px 14px color-mix(in srgb, var(--accent) 5%, transparent);
 }
 [data-cb='high-contrast'],
 [data-cb='high-contrast'] [data-theme] {
   --focus: #ffd400;
   --glow: none;
 }
-/* Filled accent buttons in dark: a deeper blue so white text passes 4.5:1. */
-[data-theme='dark'] {
-  --accent-btn: color-mix(in srgb, var(--accent) 80%, #000);
-}
+

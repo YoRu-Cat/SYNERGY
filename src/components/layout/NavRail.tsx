@@ -76,7 +76,7 @@ function RailLink({ item, active }: { item: RailItem; active: boolean }) {
           {item.badge ? (
             <span
               aria-hidden
-              className="absolute -right-2 -top-1.5 grid min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-bold leading-4 text-white ring-2 ring-surface"
+              className="absolute -right-2 -top-1.5 grid min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-bold leading-4 text-on-accent ring-2 ring-surface"
             >
               {item.badge}
             </span>

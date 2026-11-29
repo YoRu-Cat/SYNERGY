@@ -9,8 +9,8 @@
 @theme inline {
   --color-*: initial;
   --color-transparent: transparent;
-  --color-white: #ffffff;
-  --color-black: #000000;
+  --color-white: #faf9f7;
+  --color-black: #1b1d21;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
