@@ -15,12 +15,12 @@ interface ArtTileProps {
 /** A sport's wireframe prop on a rounded tile with topographic lines. */
 export function ArtTile({ art, alt, className, propClassName, children }: ArtTileProps) {
   return (
-    <div className={cn('relative isolate overflow-hidden rounded-card bg-tile', className)}>
-      <Art name="topo-card" className="bg-effect absolute inset-0 size-full object-cover opacity-50" />
+    <div className={cn('art-tile relative isolate overflow-hidden rounded-card bg-tile', className)}>
+      <Art name="topo-card" className="art-tile-topo bg-effect absolute inset-0 size-full object-cover opacity-50" />
       <Art
         name={art}
         alt={alt}
-        className={cn('relative mx-auto h-full w-auto max-w-[80%] object-contain p-[6%]', propClassName)}
+        className={cn('relative mx-auto h-full w-auto max-w-[80%] p-[6%]', propClassName)}
       />
       {children}
     </div>

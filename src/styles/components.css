@@ -469,3 +469,30 @@ main[data-offline] > div {
 :root:is([data-ts='150'], [data-ts='200']) .ts-hide {
   display: none !important;
 }
+
+/* ---------- Wireframe props: crisp at small sizes ----------
+   Props are inline SVG (see Art.tsx). In tiles, strokes keep their screen width instead of
+   shrinking with the drawing, and tiny tiles drop the faint hidden-line layers and topo texture. */
+.art-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.art-tile {
+  container-type: inline-size;
+}
+@container (max-width: 360px) {
+  .art-prop .art-svg path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+@container (max-width: 110px) {
+  .art-tile-topo {
+    display: none;
+  }
+  /* Only the faintest ink layer (14–18%): the 28–30% blue layer carries real shape (e.g. the racket head). */
+  .art-prop path[stroke-opacity^='0.1'] {
+    display: none;
+  }
+}
