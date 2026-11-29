@@ -128,7 +128,7 @@
     color: var(--ink);
     box-shadow:
       inset 0 0 0 1px var(--line-strong),
-      0 1px 2px rgba(14, 17, 22, 0.04);
+      0 1px 2px rgba(46, 49, 56, 0.04);
   }
   .btn-secondary:hover:not(:disabled) {
     background: color-mix(in srgb, var(--surface) 92%, var(--ink));
@@ -150,7 +150,7 @@
   }
   .btn-danger-filled {
     background: var(--danger);
-    color: #fff;
+    color: var(--on-accent);
   }
   .btn-danger-filled:hover:not(:disabled) {
     background: color-mix(in srgb, var(--danger) 88%, #000);
@@ -204,9 +204,7 @@
   }
   .field-box:focus-within,
   .field-box[data-state='focus'] {
-    box-shadow:
-      inset 0 0 0 1.5px var(--accent),
-      0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
   }
   :root[data-focus='strong'] .field-box:has(:focus-visible),
   :root[data-focus='strong'] .field-trigger:focus-visible {
@@ -221,9 +219,7 @@
     box-shadow: inset 0 0 0 1.5px var(--danger);
   }
   .field-box[data-state='error']:focus-within {
-    box-shadow:
-      inset 0 0 0 1.5px var(--danger),
-      0 0 0 4px color-mix(in srgb, var(--danger) 16%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--danger);
   }
   .field-box[data-state='valid'] {
     box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--success) 70%, transparent);
@@ -404,7 +400,7 @@ main[data-offline] > div {
   mix-blend-mode: screen;
 }
 :root[data-theme='dark'] .hand-img {
-  filter: invert(1) hue-rotate(180deg) saturate(1.2);
+  filter: invert(1) hue-rotate(180deg) saturate(0.85) brightness(0.86);
 }
 /* Forearms dissolve into the background toward the frame edges, so the hands never look cut out.
    Each image gets its own fade, centred on where its hand is. */

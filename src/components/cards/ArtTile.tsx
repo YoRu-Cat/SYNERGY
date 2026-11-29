@@ -16,7 +16,7 @@ interface ArtTileProps {
 export function ArtTile({ art, alt, className, propClassName, children }: ArtTileProps) {
   return (
     <div className={cn('relative isolate overflow-hidden rounded-card bg-tile', className)}>
-      <Art name="topo-card" className="bg-effect absolute inset-0 size-full object-cover opacity-80" />
+      <Art name="topo-card" className="bg-effect absolute inset-0 size-full object-cover opacity-50" />
       <Art
         name={art}
         alt={alt}

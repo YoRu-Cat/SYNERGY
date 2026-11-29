@@ -25,8 +25,8 @@ export function ErrorScreen({ error, onRetry }: { error: unknown; onRetry?: () =
 
   return (
     <main id="main" role="alert" className="relative grid min-h-dvh place-items-center overflow-hidden bg-bg px-6 text-ink">
-      <img aria-hidden alt="" src={asset('art/light/topo-hero.svg')} className="bg-effect absolute inset-0 size-full object-cover opacity-60 dark:hidden" />
-      <img aria-hidden alt="" src={asset('art/dark/topo-hero.svg')} className="bg-effect absolute inset-0 hidden size-full object-cover opacity-60 dark:block" />
+      <img aria-hidden alt="" src={asset('art/light/topo-hero.svg')} className="bg-effect absolute inset-0 size-full object-cover opacity-35 dark:hidden" />
+      <img aria-hidden alt="" src={asset('art/dark/topo-hero.svg')} className="bg-effect absolute inset-0 hidden size-full object-cover opacity-35 dark:block" />
       <div className="glass-card relative w-full max-w-[480px] rounded-modal p-8 text-center">
         <span className={`mx-auto grid size-14 place-items-center rounded-full ${chunk ? 'bg-accent/12 text-accent' : 'bg-danger/12 text-danger'}`}>
           {chunk ? <CloudOff className="size-7" strokeWidth={1.75} aria-hidden /> : <TriangleAlert className="size-7" strokeWidth={1.75} aria-hidden />}

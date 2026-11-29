@@ -117,7 +117,7 @@ export default function Profile() {
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             aria-describedby="bio-count"
-            className="mt-1.5 w-full resize-none rounded-btn bg-surface px-3.5 py-2.5 text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--accent),0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent)]"
+            className="mt-1.5 w-full resize-none rounded-btn bg-surface px-3.5 py-2.5 text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--accent)]"
           />
           <p id="bio-count" className="text-right text-caption text-ink-2">
             {bio.length}/160

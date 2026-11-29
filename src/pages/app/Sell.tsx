@@ -295,7 +295,7 @@ export default function Sell() {
           value={desc}
           onChange={(e) => setDesc(e.target.value)}
           placeholder="How long you've used it, any marks, what's included."
-          className="mt-1.5 w-full resize-y rounded-btn bg-surface px-3.5 py-2.5 text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none placeholder:text-ink-3 focus:shadow-[inset_0_0_0_1.5px_var(--accent),0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent)]"
+          className="mt-1.5 w-full resize-y rounded-btn bg-surface px-3.5 py-2.5 text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none placeholder:text-ink-3 focus:shadow-[inset_0_0_0_1.5px_var(--accent)]"
         />
       </Panel>
 

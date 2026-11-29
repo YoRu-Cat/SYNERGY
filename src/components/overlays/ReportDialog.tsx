@@ -89,7 +89,7 @@ export function ReportDialog({ open, onClose, kind, name }: { open: boolean; onC
         value={details}
         onChange={(e) => setDetails(e.target.value)}
         rows={3}
-        className="mt-1.5 w-full resize-none rounded-btn bg-surface px-3.5 py-2.5 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none placeholder:text-ink-3 focus:shadow-[inset_0_0_0_1.5px_var(--accent),0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent)]"
+        className="mt-1.5 w-full resize-none rounded-btn bg-surface px-3.5 py-2.5 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none placeholder:text-ink-3 focus:shadow-[inset_0_0_0_1.5px_var(--accent)]"
         placeholder="What happened, and when?"
       />
     </Modal>

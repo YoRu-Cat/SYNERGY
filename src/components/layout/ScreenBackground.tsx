@@ -14,15 +14,15 @@ export function ScreenBackground({ variant = 'screen', position = 'fixed', class
     <div aria-hidden className={cn(position, 'inset-0 -z-10 overflow-hidden bg-bg', className)}>
       <Art
         name={variant === 'hero' ? 'topo-hero' : 'topo-screen'}
-        className="bg-effect absolute inset-0 size-full object-cover"
+        className="bg-effect absolute inset-0 size-full object-cover opacity-60"
       />
       <div
-        className="bg-effect absolute left-1/2 top-[18%] h-[46vmax] w-[64vmax] -translate-x-1/2 rounded-full bg-accent opacity-[0.07] blur-[120px]"
+        className="bg-effect absolute left-1/2 top-[18%] h-[46vmax] w-[64vmax] -translate-x-1/2 rounded-full bg-accent opacity-[0.04] blur-[120px]"
       />
       {variant === 'hero' && (
         <Art
           name="wireframe-terrain"
-          className="bg-effect absolute inset-x-0 bottom-0 h-[30%] w-full object-cover object-top opacity-80 [mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
+          className="bg-effect absolute inset-x-0 bottom-0 h-[30%] w-full object-cover object-top opacity-50 [mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
         />
       )}
     </div>

@@ -15,7 +15,7 @@ import { cn } from '../../lib/utils'
 function MiniPreview({ theme }: { theme: Theme }) {
   return (
     <ThemeScope theme={theme} className="relative h-full overflow-hidden">
-      <Art name="topo-screen" className="absolute inset-0 size-full object-cover" />
+      <Art name="topo-screen" className="absolute inset-0 size-full object-cover opacity-60" />
       <div className="relative flex h-full gap-1.5 p-2">
         <div className="glass-card w-5 rounded-[6px]" />
         <div className="flex flex-1 flex-col gap-1.5">

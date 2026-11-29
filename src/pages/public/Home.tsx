@@ -87,7 +87,7 @@ function Prop({ art, className, mx, my, depth, delay, still }: { art: ArtName; c
   return (
     <motion.div aria-hidden className={cn('absolute', className)} style={still ? undefined : { x, y }}>
       <motion.div animate={still ? undefined : { y: [0, -14, 0], rotate: [0, 4, 0] }} transition={{ duration: 6 + delay, repeat: Infinity, ease: 'easeInOut', delay }}>
-        <Art name={art} className="w-full drop-shadow-[0_20px_30px_rgba(47,91,255,0.12)]" />
+        <Art name={art} className="w-full drop-shadow-[0_20px_30px_color-mix(in_srgb,var(--accent)_5%,transparent)]" />
       </motion.div>
     </motion.div>
   )
@@ -275,7 +275,7 @@ function How() {
           </div>
           <div className="mt-3 inline-flex rounded-btn bg-ink/6 p-1 text-caption font-medium">
             <span className="px-3 py-1.5 text-ink-2">Beginner</span>
-            <span className="rounded-[9px] bg-surface px-3 py-1.5 text-ink shadow-[0_1px_3px_rgba(14,17,22,0.12)]">Intermediate</span>
+            <span className="rounded-[9px] bg-surface px-3 py-1.5 text-ink shadow-[0_1px_3px_rgba(46,49,56,0.1)]">Intermediate</span>
             <span className="px-3 py-1.5 text-ink-2">Advanced</span>
           </div>
         </div>
@@ -503,7 +503,7 @@ function Numbers() {
   return (
     <section aria-label="Synergy in numbers" className="px-8 max-md:px-5">
       <Reveal className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-ink px-10 py-16 text-bg max-md:px-6">
-        <img aria-hidden alt="" src={asset(`art/${inverse}/topo-screen.svg`)} className="bg-effect absolute inset-0 size-full object-cover" />
+        <img aria-hidden alt="" src={asset(`art/${inverse}/topo-screen.svg`)} className="bg-effect absolute inset-0 size-full object-cover opacity-60" />
         <dl className="relative grid grid-cols-3 gap-10 max-md:grid-cols-1">
           {stats.map(([n, l]) => (
             <div key={n}>

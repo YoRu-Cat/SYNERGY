@@ -230,7 +230,7 @@ function ChatPane({ c }: { c: Conversation }) {
             onKeyDown={onKey}
             disabled={!online}
             placeholder={`Message ${who?.name.split(' ')[0]}…`}
-            className="max-h-32 min-h-11 flex-1 resize-none rounded-btn bg-surface px-4 py-2.5 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none placeholder:text-ink-3 focus:shadow-[inset_0_0_0_1.5px_var(--accent),0_0_0_4px_color-mix(in_srgb,var(--accent)_16%,transparent)] disabled:bg-sec"
+            className="max-h-32 min-h-11 flex-1 resize-none rounded-btn bg-surface px-4 py-2.5 text-body text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] outline-none placeholder:text-ink-3 focus:shadow-[inset_0_0_0_1.5px_var(--accent)] disabled:bg-sec"
           />
           <IconButton type="submit" label="Send message" icon={SendHorizontal} variant="primary" disabled={!text.trim() || !online} tooltipSide="top" />
         </div>

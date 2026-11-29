@@ -259,10 +259,10 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
         animate={burst && !reducedMotion ? { scale: [1, 1.035, 1], x: [0, -6, 5, -3, 0] } : { scale: 1, x: 0 }}
         transition={{ duration: 0.45, ease: 'easeOut' }}
       >
-        <Art name="topo-hero" className="bg-effect absolute inset-0 size-full object-cover opacity-80" />
+        <Art name="topo-hero" className="bg-effect absolute inset-0 size-full object-cover opacity-50" />
         <motion.div
           className="bg-effect absolute left-1/2 top-[42%] h-[60vmax] w-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent blur-[120px]"
-          animate={{ opacity: burst ? [0.08, 0.26, 0.12] : 0.06 + e * 0.06 }}
+          animate={{ opacity: burst ? [0.04, 0.06, 0.045] : 0.03 + e * 0.02 }}
           transition={{ duration: burst ? 1.1 : 0.4 }}
         />
       </motion.div>
@@ -354,7 +354,7 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
               <motion.span
                 className="absolute left-0 top-0 size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--accent)_0%,transparent_65%)]"
                 initial={{ scale: 0.3, opacity: 0 }}
-                animate={{ scale: [0.3, 1.3, 1.6], opacity: [0, 0.75, 0] }}
+                animate={{ scale: [0.3, 1.3, 1.6], opacity: [0, 0.06, 0] }}
                 transition={{ duration: 0.7, ease: 'easeOut' }}
               />
               {[0, 1, 2].map((i) => (
@@ -371,7 +371,7 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
                 <motion.span
                   key={`s${i}`}
                   className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"
-                  style={{ width: s.size, height: s.size, boxShadow: `0 0 ${s.size * 2}px var(--accent)`, opacity: i % 3 === 0 ? 0.7 : 1 }}
+                  style={{ width: s.size, height: s.size }}
                   initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
                   animate={{ x: s.x, y: s.y, opacity: 0, scale: 0.3 }}
                   transition={{ duration: 0.75, delay: s.delay, ease: [0.15, 0.8, 0.3, 1] }}
