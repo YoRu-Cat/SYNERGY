@@ -11,7 +11,7 @@ import { useToast } from '../ui/Toast'
 import { Switch } from '../ui/Toggle'
 
 const CB_MODES: Array<{ value: ColorBlindMode; label: string; note: string; dots: string[] }> = [
-  { value: 'off', label: 'Off', note: 'Standard colours', dots: ['#5B6FA8', '#A8823F', '#B4564F', '#5E8B68'] },
+  { value: 'off', label: 'Off', note: 'Standard colours', dots: ['#5B6FA8', '#50555D', '#A04B44', '#516398'] },
   { value: 'red-weak', label: 'Red-weak', note: 'Protanopia', dots: ['#0072B2', '#E69F00', '#D55E00', '#56B4E9'] },
   { value: 'green-weak', label: 'Green-weak', note: 'Deuteranopia', dots: ['#0072B2', '#E69F00', '#D55E00', '#56B4E9'] },
   { value: 'blue-weak', label: 'Blue-weak', note: 'Tritanopia', dots: ['#D55E00', '#CC79A7', '#000000', '#009E73'] },

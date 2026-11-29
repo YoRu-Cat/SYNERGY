@@ -276,12 +276,13 @@
     line-height: calc(16px * var(--ts));
     font-weight: 600;
     white-space: nowrap;
-    color: color-mix(in srgb, var(--tone) var(--pill-mix), var(--ink));
+    color: color-mix(in srgb, var(--tone-text, var(--tone)) var(--pill-mix), var(--ink));
     background: color-mix(in srgb, var(--tone) 13%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 22%, transparent);
   }
   .pill[data-tone='accent'] {
     --tone: var(--accent);
+    --tone-text: var(--accent-text);
   }
   .pill[data-tone='warning'] {
     --tone: var(--warning);

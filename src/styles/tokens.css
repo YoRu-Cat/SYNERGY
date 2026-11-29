@@ -12,11 +12,13 @@
   --tile: #eceae6;
   --sec-fill: #e6e4df;
   --ink: #2e3138;
-  --ink-2: #686d76; /* kit: #6a6f78, darkened a hair so it passes 4.5:1 on --bg */
-  --ink-3: #a4a8af;
+  --ink-2: #50555d;
+  --ink-3: #60646d;
   --accent: #5b6fa8;
+  /* Blue text and links. --accent stays for fills, focus rings and active nav. */
+  --accent-text: #516398;
   --on-accent: #faf9f7;
-  --danger: #b4564f;
+  --danger: #a04b44;
   /* 6:3:1 — no extra hues in normal use: positive states use the accent, cautions use ink. */
   --warning: var(--ink-2);
   --success: var(--accent);
@@ -45,10 +47,11 @@
   --sec-fill: #2a2d33;
   --ink: #e7e5e0;
   --ink-2: #a9adb3;
-  --ink-3: #7c8088;
+  --ink-3: #92969c;
   --accent: #8494c8;
+  --accent-text: #8494c8;
   --on-accent: #1b1d21;
-  --danger: #c9736c;
+  --danger: #ce817b;
   --warning: var(--ink-2);
   --success: var(--accent);
   --scrim: rgba(0, 0, 0, 0.5);
