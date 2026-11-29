@@ -128,7 +128,7 @@ function Hero() {
           >
             <span className="block sm:whitespace-nowrap">Find your game.</span>
             <span className="block sm:whitespace-nowrap">
-              Find your <span className="text-accent">people.</span>
+              Find your <span className="text-accent-text">people.</span>
             </span>
           </h1>
           <p className="mt-6 max-w-[520px] text-h2 font-normal text-ink-2">
@@ -166,7 +166,7 @@ function Hero() {
             className="glass-overlay absolute left-[22%] top-[34%] w-[310px] rounded-panel p-5 max-sm:left-[4%]"
           >
             <div className="flex items-center justify-between">
-              <span className="text-caption font-semibold uppercase tracking-[0.1em] text-accent">Match found</span>
+              <span className="text-caption font-semibold uppercase tracking-[0.1em] text-accent-text">Match found</span>
               <StatusPill status="online" />
             </div>
             <div className="mt-3 flex items-center gap-3">

@@ -112,7 +112,7 @@ export function NotificationsMenu({ open, onClose }: { open: boolean; onClose: (
                           onClose()
                           navigate(n.to!)
                         }}
-                        className="mt-1.5 text-label font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                        className="mt-1.5 text-label font-semibold text-ink underline underline-offset-4 hover:text-accent-text"
                       >
                         Open
                       </button>

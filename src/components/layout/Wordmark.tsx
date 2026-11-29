@@ -7,7 +7,7 @@ export function Wordmark({ className, size = 22 }: { className?: string; size?: 
       className={cn('font-display font-bold leading-none tracking-[-0.02em] text-ink', className)}
       style={{ fontSize: size }}
     >
-      Synerg<span className="text-accent">y</span>
+      Synerg<span className="text-accent-text">y</span>
     </span>
   )
 }

@@ -399,7 +399,7 @@ export function Intro({ onDone, onReveal, preload }: { onDone: () => void; onRev
             )}
           </AnimatePresence>
           <motion.p
-            className={cn('relative font-display text-[52px] font-semibold leading-none tracking-[-0.02em] tabular-nums', clasped ? 'text-accent' : 'text-ink')}
+            className={cn('relative font-display text-[52px] font-semibold leading-none tracking-[-0.02em] tabular-nums', clasped ? 'text-accent-text' : 'text-ink')}
             animate={burst && !reducedMotion ? { scale: [1, 1.18, 1] } : { scale: 1 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
             aria-hidden
