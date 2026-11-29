@@ -514,6 +514,26 @@ main[data-offline] > div {
     display: none;
   }
 }
+/* Once the labels go (icons only), the rail slims to the 76px icon width too, and the page follows
+   (--rail-w also sets the content offset). The viewport heights are the container thresholds below
+   + 24px, because the app rail sits 12px from the top and bottom. */
+@media (min-width: 768px) and (max-height: 604px) {
+  :root:is([data-ts='100'], :not([data-ts])) { --rail-w: 76px; --rail-pad: 8px; }
+}
+@media (min-width: 768px) and (max-height: 674px) {
+  :root[data-ts='125'] { --rail-w: 76px; --rail-pad: 8px; }
+}
+@media (min-width: 768px) and (max-height: 754px) {
+  :root[data-ts='150'] { --rail-w: 76px; --rail-pad: 8px; }
+}
+@media (min-width: 768px) and (max-height: 904px) {
+  :root[data-ts='200'] { --rail-w: 76px; --rail-pad: 8px; }
+}
+@media (min-width: 1024px) {
+  .rail { padding-inline: var(--rail-pad, 12px); }
+  .rail-marker { left: calc(-1 * var(--rail-pad, 12px)); }
+}
+
 @container rail (max-height: 680px) {
   :root:is([data-ts='100'], :not([data-ts])) .rail-item { padding-block: 6px; }
   :root:is([data-ts='100'], :not([data-ts])) .rail-list { gap: 2px; }

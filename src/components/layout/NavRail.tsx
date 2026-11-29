@@ -68,7 +68,7 @@ function RailLink({ item, active }: { item: RailItem; active: boolean }) {
         {active && (
           <span
             aria-hidden
-            className="absolute -left-3 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-accent max-lg:-left-2 max-md:hidden"
+            className="rail-marker absolute -left-3 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-accent max-lg:-left-2 max-md:hidden"
           />
         )}
         <span className="relative">
