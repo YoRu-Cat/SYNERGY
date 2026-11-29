@@ -54,13 +54,14 @@ Put these in `src/styles/tokens.css` as CSS variables on `:root` (light) and `[d
 | `--raised` | `#FAF9F7` | `#202327` |
 | `--tile` | `#ECEAE6` | `#2A2D33` |
 | `--ink` (text 1) | `#2E3138` | `#E7E5E0` |
-| `--ink-2` (secondary) | `#6A6F78` | `#A9ADB3` |
-| `--ink-3` (disabled) | `#A4A8AF` | `#7C8088` |
-| `--accent` | `#5B6FA8` | `#8494C8` |
+| `--ink-2` (secondary) | `#50555D` | `#A9ADB3` |
+| `--ink-3` (hints, captions) | `#60646D` | `#92969C` |
+| `--accent` (fills) | `#5B6FA8` | `#8494C8` |
+| `--accent-text` (blue text, links) | `#516398` | `#8494C8` |
 | `--on-accent` | `#FAF9F7` | `#1B1D21` |
-| `--danger` | `#B4564F` | `#C9736C` |
-| `--warning` | `#A8823F` | `#CDB074` |
-| `--success` | `#5E8B68` | `#86A88F` |
+| `--danger` | `#A04B44` | `#CE817B` |
+| `--warning` | `#7B602E` | `#CDB074` |
+| `--success` | `#496D51` | `#86A88F` |
 | `--line` | `#DCD9D3` | `#34373D` |
 | `--scrim` | `rgba(46,49,56,.28)` | `rgba(0,0,0,.5)` |
 
@@ -70,6 +71,7 @@ Put these in `src/styles/tokens.css` as CSS variables on `:root` (light) and `[d
   - topographic lines and the wireframe terrain at about 60% of their file opacity
   - soft, low shadows
   - in dark mode, text on the accent is dark (`--on-accent`), not white
+  - every piece of text is at least 4.6 : 1 contrast on `--bg`, `--surface` and `--tile` in both themes (WCAG AA). Blue text and links use `--accent-text`, not `--accent`
 - **Colour rule 6 : 3 : 1.** 60% soft off-white or bg surfaces, 30% soft charcoal ink (text, lines, wireframes), 10% muted slate-blue accent. Accent is only for the **one** primary action on a screen, focus rings and active nav. Never two blue primary buttons on one screen.
 - **Liquid glass**, 3 levels (see `tokens.json`):
   - thin (top bar, chips, inputs)

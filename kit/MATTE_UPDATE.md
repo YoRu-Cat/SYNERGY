@@ -19,13 +19,14 @@ Light (`:root, [data-theme='light']`):
 | `--tile` | `#edf0f5` | `#eceae6` |
 | `--sec-fill` | `#e4e7ec` | `#e6e4df` |
 | `--ink` | `#0e1116` | `#2e3138` |
-| `--ink-2` | `#5b6270` | `#6a6f78` |
-| `--ink-3` | `#9aa1ad` | `#a4a8af` |
+| `--ink-2` | `#5b6270` | `#50555d` |
+| `--ink-3` | `#9aa1ad` | `#60646d` |
 | `--accent` (and `--accent-btn` if it exists) | `#2f5bff` | `#5b6fa8` |
+| `--accent-text` (new: blue text and links) | — | `#516398` |
 | `--on-accent` | `#ffffff` | `#faf9f7` |
-| `--danger` | `#e5484d` | `#b4564f` |
-| `--warning` | `#c27c0e` | `#a8823f` |
-| `--success` | `#1f8a55` | `#5e8b68` |
+| `--danger` | `#e5484d` | `#a04b44` |
+| `--warning` | `#c27c0e` | `#7b602e` |
+| `--success` | `#1f8a55` | `#496d51` |
 | `--scrim` | `rgba(14,17,22,.32)` | `rgba(46,49,56,.28)` |
 | `--line` / `--line-strong` | ink at 10% / 18% | `rgba(46,49,56,.10)` / `rgba(46,49,56,.16)` |
 | `--glass-thin/card/overlay` | white at .62/.74/.92 | `rgba(250,249,247,.62/.78/.94)` |
@@ -42,10 +43,11 @@ Dark (`[data-theme='dark']`):
 | `--sec-fill` | `#1a1d24` | `#2a2d33` |
 | `--ink` | `#f5f6f8` | `#e7e5e0` |
 | `--ink-2` | `#a3a9b5` | `#a9adb3` |
-| `--ink-3` | `#6b7280` | `#7c8088` |
+| `--ink-3` | `#6b7280` | `#92969c` |
 | `--accent` (and `--accent-btn`) | `#4d7cff` | `#8494c8` |
+| `--accent-text` (new) | — | `#8494c8` |
 | `--on-accent` | `#ffffff` | `#1b1d21` (dark text on the soft accent, for contrast) |
-| `--danger` | `#ff5a5a` | `#c9736c` |
+| `--danger` | `#ff5a5a` | `#ce817b` |
 | `--warning` | `#ffc857` | `#cdb074` |
 | `--success` | `#3dd68c` | `#86a88f` |
 | `--scrim` | `rgba(0,0,0,.6)` | `rgba(0,0,0,.5)` |
@@ -53,6 +55,10 @@ Dark (`[data-theme='dark']`):
 | `--elev-*` | black .5/.6 | black .35/.45 |
 
 **Leave the colour-blind palettes and High contrast exactly as they are.** Those are accessibility modes and are meant to be strong.
+
+Then find every place that colours text or a link with `var(--accent)` and switch it to `var(--accent-text)`. Buttons, fills, focus rings and active nav keep `--accent`.
+
+**Contrast rule:** after the change, every piece of text must be at least 4.6 : 1 on `--bg`, `--surface` and `--tile` in both themes. The values above already pass; do not lighten the grey or status text to make it look softer.
 
 ## 2. Glows, art and motion
 
@@ -65,7 +71,7 @@ Dark (`[data-theme='dark']`):
 ## 3. Check
 
 - Look at Home, the loading dap, Find players, Session detail, Settings → Accessibility and `/kit`, in **light and dark**. Nothing should be pure white, pure black or electric blue.
-- Run the contrast check again: body text ≥ 4.5:1, and text on the accent in both themes ≥ 4.5:1.
+- Run a contrast check (axe or Lighthouse): every text colour ≥ 4.5:1 in both themes, including captions, hints, warning and error text, and text on the accent.
 - `npm run build` must pass. Then show me screenshots before any commit or push.
 
 The full tokens are in `kit/tokens.json` and section 4 of `kit/SYNERGY_WEBSITE_BUILD.md`.
