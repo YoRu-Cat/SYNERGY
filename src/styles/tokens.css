@@ -17,8 +17,9 @@
   --accent: #5b6fa8;
   --on-accent: #faf9f7;
   --danger: #b4564f;
-  --warning: #a8823f;
-  --success: #5e8b68;
+  /* 6:3:1 — no extra hues in normal use: positive states use the accent, cautions use ink. */
+  --warning: var(--ink-2);
+  --success: var(--accent);
   --scrim: rgba(46, 49, 56, 0.28);
   --line: rgba(46, 49, 56, 0.1);
   --line-strong: rgba(46, 49, 56, 0.16);
@@ -48,8 +49,8 @@
   --accent: #8494c8;
   --on-accent: #1b1d21;
   --danger: #c9736c;
-  --warning: #cdb074;
-  --success: #86a88f;
+  --warning: var(--ink-2);
+  --success: var(--accent);
   --scrim: rgba(0, 0, 0, 0.5);
   --line: rgba(231, 229, 224, 0.09);
   --line-strong: rgba(231, 229, 224, 0.16);

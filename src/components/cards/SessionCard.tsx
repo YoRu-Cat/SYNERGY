@@ -28,7 +28,7 @@ function countLine(s: Session) {
 
 function barTone(s: Session) {
   const st = sessionStatus(s)
-  return st === 'full' ? 'danger' : st === 'almost-full' ? 'warning' : 'accent'
+  return st === 'full' ? 'ink' : 'accent'
 }
 
 /** Full session card (grids). */

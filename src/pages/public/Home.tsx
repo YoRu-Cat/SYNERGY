@@ -421,7 +421,7 @@ function Features() {
               <div className="mt-3">
                 <StatusPill status="almost-full" />
               </div>
-              <ProgressBar className="mt-3" value={8} max={10} tone="warning" label="8 of 10" />
+              <ProgressBar className="mt-3" value={8} max={10} label="8 of 10" />
               <p className="mt-1.5 text-caption text-ink-2">8/10 joined · 2 spots left</p>
             </div>
           </Reveal>

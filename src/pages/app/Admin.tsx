@@ -18,8 +18,8 @@ import { cn, formatRs } from '../../lib/utils'
 
 const STATUS_UI: Record<UserStatus, { label: string; tone: 'success' | 'danger' | 'warning' | 'neutral'; icon: typeof Check }> = {
   active: { label: 'Active', tone: 'success', icon: CircleDot },
-  reported: { label: 'Reported', tone: 'danger', icon: Flag },
-  suspended: { label: 'Suspended', tone: 'danger', icon: PauseCircle },
+  reported: { label: 'Reported', tone: 'neutral', icon: Flag },
+  suspended: { label: 'Suspended', tone: 'neutral', icon: PauseCircle },
   pending: { label: 'Pending', tone: 'warning', icon: Clock },
 }
 
@@ -249,7 +249,7 @@ function QueueTab() {
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-semibold text-ink">{q.title}</p>
                 {q.kind === 'reported' ? (
-                  <Pill tone="danger" icon={Flag}>
+                  <Pill tone="neutral" icon={Flag}>
                     Reported
                   </Pill>
                 ) : (

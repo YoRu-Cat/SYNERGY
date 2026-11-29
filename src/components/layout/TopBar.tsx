@@ -70,7 +70,7 @@ export function TopBar({ title, back, unread = 3, onSearch, onBell, bellOpen, cl
           {unread > 0 && (
             <span
               aria-hidden
-              className="absolute right-1.5 top-1.5 grid min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-bold leading-4 text-on-accent ring-2 ring-surface"
+              className="absolute right-1.5 top-1.5 grid min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold leading-4 text-on-accent ring-2 ring-surface"
             >
               {unread}
             </span>

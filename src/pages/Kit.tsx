@@ -336,8 +336,8 @@ function KitBody({ theme, onOpenModal }: { theme: Theme; onOpenModal: () => void
               <Label>Progress</Label>
               <div className="space-y-3">
                 <ProgressBar value={7} max={10} label="7 of 10 joined" />
-                <ProgressBar value={8} max={10} tone="warning" label="8 of 10 joined" />
-                <ProgressBar value={4} max={4} tone="danger" label="4 of 4 joined" />
+                <ProgressBar value={8} max={10} label="8 of 10 joined" />
+                <ProgressBar value={4} max={4} tone="ink" label="4 of 4 joined" />
                 <ProgressBar value={64} label="Loading" tone="ink" size="sm" />
               </div>
             </div>

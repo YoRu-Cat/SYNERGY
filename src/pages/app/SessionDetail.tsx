@@ -47,7 +47,7 @@ export default function SessionDetail() {
   const joined = isJoined(s.id)
   const left = spotsLeft(s)
   const queued = waitlist[s.id]
-  const tone = status === 'full' ? 'danger' : status === 'almost-full' ? 'warning' : 'accent'
+  const tone = status === 'full' ? 'ink' : 'accent'
 
   return (
     <div className="ts-stack mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)_360px] gap-5 max-lg:grid-cols-1">
